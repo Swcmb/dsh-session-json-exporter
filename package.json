@@ -1,0 +1,10 @@
+{
+  "name": "dsh-session-json-exporter",
+  "version": "1.0.0",
+  "description": "Standalone CLI that exports one DeepSeek Harness session log (session.v4.jsonl.zstd) to a portable JSON document. Zero dependencies (Node 24+ built-in zstd).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "export": "node export-session-json.mjs"
+  }
+}
