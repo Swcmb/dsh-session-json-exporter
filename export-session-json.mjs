@@ -151,22 +151,33 @@ async function runExport(id, sessionsDir, outputPath) {
 }
 
 function main() {
-  const { values, positionals } = parseArgs({
-    options: {
-      'sessions-dir': { type: 'string' },
-      output: { type: 'string' },
-      help: { type: 'boolean' },
-    },
-    allowPositionals: true,
-    strict: true,
-  })
+  let parsed
+  try {
+    parsed = parseArgs({
+      options: {
+        'sessions-dir': { type: 'string' },
+        output: { type: 'string' },
+        help: { type: 'boolean' },
+      },
+      allowPositionals: true,
+      strict: true,
+    })
+  } catch (error) {
+    console.error(`Invalid arguments: ${error instanceof Error ? error.message : String(error)}\n\n${USAGE}`)
+    process.exitCode = 2
+    return
+  }
+
+  const { values, positionals } = parsed
 
   if (values.help) {
     console.log(USAGE)
     return
   }
   if (positionals.length !== 1 || positionals[0] === '') {
-    throw new Error(`Exactly one non-empty SESSION_ID is required.\n\n${USAGE}`)
+    console.error(`Exactly one non-empty SESSION_ID is required.\n\n${USAGE}`)
+    process.exitCode = 2
+    return
   }
 
   const id = positionals[0]

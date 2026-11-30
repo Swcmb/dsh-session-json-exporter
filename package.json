@@ -2,9 +2,39 @@
   "name": "dsh-session-json-exporter",
   "version": "1.0.0",
   "description": "Standalone CLI that exports one DeepSeek Harness session log (session.v4.jsonl.zstd) to a portable JSON document. Zero dependencies (Node 24+ built-in zstd).",
-  "private": true,
   "type": "module",
+  "bin": {
+    "dsh-session-json": "./export-session-json.mjs"
+  },
+  "files": [
+    "export-session-json.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "scripts": {
     "export": "node export-session-json.mjs"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "session",
+    "export",
+    "json",
+    "jsonl",
+    "zstd",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "Swcmb",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Swcmb/dsh-session-json-exporter.git"
+  },
+  "homepage": "https://github.com/Swcmb/dsh-session-json-exporter#readme",
+  "bugs": {
+    "url": "https://github.com/Swcmb/dsh-session-json-exporter/issues"
   }
 }
